@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence Object",
+  "description": "Extracted claim from a government document or research paper",
+  "type": "object",
+  "required": ["evidence_id", "claim_text", "source"],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "description": "Unique identifier (UUID)"
+    },
+    "claim_text": {
+      "type": "string",
+      "description": "The extracted evidence claim"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["gap", "recommendation", "finding", "lesson_learned"],
+      "description": "Category of evidence"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["document", "research_paper", "infrastructure_data"]
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": ["type", "id"]
+    },
+    "related_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Event IDs this evidence relates to (Noto, Tohoku, Kumamoto, etc)"
+    },
+    "related_infrastructure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Infrastructure IDs affected or mentioned"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Domain tags (tsunami_evacuation, road_resilience, etc)"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Extraction confidence (0.0 to 1.0)"
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

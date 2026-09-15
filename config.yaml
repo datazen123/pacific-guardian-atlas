@@ -1,0 +1,62 @@
+# Pacific Guardian Atlas Configuration
+
+database:
+  engine: "postgresql+psycopg2"
+  host: "localhost"
+  port: 5432
+  database: "pacific_guardian"
+  schema: "pg_atlas"
+  # credentials via environment: PG_USER, PG_PASSWORD
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  output_file: "logs/ingestion.log"
+
+pipelines:
+  jma:
+    enabled: true
+    frequency_minutes: 60
+    timeout_seconds: 30
+    retry_attempts: 3
+    fetch_historical: true
+    historical_years: 30
+
+  nied:
+    enabled: true
+    frequency_minutes: 120
+    timeout_seconds: 60
+    retry_attempts: 3
+    networks: ["Hi-net", "K-NET", "KiK-net"]
+    fetch_waveforms: true
+
+  mlit:
+    enabled: true
+    frequency_minutes: 30
+    timeout_seconds: 30
+    retry_attempts: 3
+    track_infrastructure_types: ["road", "bridge", "port", "railway"]
+
+  cabinet_office:
+    enabled: true
+    frequency_minutes: 240
+    timeout_seconds: 60
+    retry_attempts: 2
+    extract_evidence: true
+
+  jstage_cinii:
+    enabled: true
+    frequency_minutes: 1440  # Daily
+    timeout_seconds: 120
+    retry_attempts: 2
+    build_researcher_graph: true
+
+ingestion:
+  batch_size: 100
+  max_workers: 4
+  evidence_extraction_model: "claude-3-sonnet"
+
+storage:
+  evidence_output: "evidence/"
+  raw_data_backup: "backups/"
+  archive_old_events_days: 365

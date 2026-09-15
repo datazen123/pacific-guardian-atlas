@@ -1,0 +1,111 @@
+# Pacific Guardian Disaster Vocabulary
+# Standardized terms for earthquake resilience domain
+
+event_types:
+  earthquake:
+    aliases: ["地震", "seismic_event"]
+    definition: "Sudden ground movement caused by tectonic stress release"
+
+  tsunami:
+    aliases: ["津波", "tidal_wave"]
+    definition: "Ocean waves caused by underwater earthquakes or displacement"
+
+  aftershock:
+    aliases: ["余震"]
+    definition: "Seismic event following a larger earthquake"
+
+  foreshock:
+    aliases: ["前震"]
+    definition: "Seismic event preceding a larger earthquake"
+
+hazard_types:
+  seismic_hazard:
+    definition: "Ground shaking risk from earthquakes"
+
+  liquefaction:
+    aliases: ["液状化"]
+    definition: "Loss of soil strength during earthquake shaking"
+
+  landslide:
+    aliases: ["地すべり"]
+    definition: "Mass movement of soil/rock on slopes"
+
+  amplification:
+    definition: "Local site effects that increase ground motion"
+
+  fault_rupture:
+    aliases: ["断層破裂"]
+    definition: "Surface displacement along active fault"
+
+infrastructure_types:
+  road:
+    aliases: ["道路"]
+  bridge:
+    aliases: ["橋"]
+  railway:
+    aliases: ["鉄道"]
+  port:
+    aliases: ["港"]
+  powerline:
+    aliases: ["電力線"]
+  waterline:
+    aliases: ["水道"]
+  hospital:
+    aliases: ["病院"]
+  shelter:
+    aliases: ["避難所"]
+
+evidence_types:
+  gap:
+    definition: "Identified deficiency in disaster preparedness"
+
+  recommendation:
+    definition: "Policy or practice recommendation"
+
+  finding:
+    definition: "Documented observation or conclusion"
+
+  lesson_learned:
+    aliases: ["教訓"]
+    definition: "Insight from past disaster experience"
+
+disaster_phases:
+  pre_disaster:
+    aliases: ["災害前"]
+
+  warning:
+    aliases: ["警報"]
+
+  impact:
+    aliases: ["被害"]
+
+  response:
+    aliases: ["対応"]
+
+  recovery:
+    aliases: ["復旧"]
+
+organizations:
+  JMA:
+    full_name: "Japan Meteorological Agency"
+    role: "Real-time earthquake & tsunami warnings"
+
+  NIED:
+    full_name: "National Research Institute for Earth Science and Disaster Prevention"
+    role: "Seismic research, waveform data"
+
+  MLIT:
+    full_name: "Ministry of Land, Infrastructure, Transport and Tourism"
+    role: "Infrastructure and logistics"
+
+  Cabinet_Office:
+    full_name: "Cabinet Office of Japan"
+    role: "National disaster policy"
+
+  MEXT:
+    full_name: "Ministry of Education, Culture, Sports, Science and Technology"
+    role: "Educational and research coordination"
+
+  FDMA:
+    full_name: "Fire and Disaster Management Agency"
+    role: "Emergency response coordination"
