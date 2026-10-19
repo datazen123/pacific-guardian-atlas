@@ -240,6 +240,13 @@ This corpus supports:
 
 ---
 
+## Design docs
+
+- [Data refresh design (planned)](docs/architecture/data-refresh.md): deterministic, zero-token ingestion with drift detection and human approval of new sources.
+- [Validation of external IDRM architecture advice](docs/architecture/2026-10-19-idrm-advice-validation.md)
+
+---
+
 ## Field notes
 
 - [2026-10-19 — health-vulnerable people in evacuation](docs/field-notes/2026-10-19-health-vulnerable-evacuation.md): local government EHRs as the focal point, pilot in developed countries first, consolidated digital-health records as the precondition.
