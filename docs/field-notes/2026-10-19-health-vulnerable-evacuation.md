@@ -12,6 +12,13 @@ When a risk area is evacuated, people with high-risk health conditions can slow 
 - **Focal point:** the local government's electronic health record (EHR), where one exists in the country.
 - **Pilot order:** most countries prioritize patient safety, so pilot in more developed countries first and let less developed countries follow.
 - **Precondition:** a better digital-health ecosystem, with consolidated electronic health records.
+- **Main obstacle:** health data sits in silos today.
+
+## Owner's initial thoughts
+
+- Keep the time and attention asked of the people who maintain health records close to zero.
+- Wherever a person goes, including into a disaster risk area, a prevention system should help cut the risk and delay of getting them ready to move. Example: someone with a high-risk cardiovascular condition, or an illness that affects their vitals.
+- Question to answer: what systems, practices and procedures can be set up for them, and how are they refined over time?
 
 ## What this means for the Atlas
 
