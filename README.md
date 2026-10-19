@@ -238,6 +238,14 @@ This corpus supports:
 
 ---
 
+---
+
+## Field notes
+
+- [2026-10-19 — health-vulnerable people in evacuation](docs/field-notes/2026-10-19-health-vulnerable-evacuation.md): local government EHRs as the focal point, pilot in developed countries first, consolidated digital-health records as the precondition.
+
+---
+
 ## Next Steps (v0.2+)
 
 1. **Evidence Extraction Engine** — LLM + deterministic parsing for policy docs
@@ -245,6 +253,7 @@ This corpus supports:
 3. **GIS Integration** — Tile server for interactive hazard maps
 4. **Researcher Graph** — Building expert network from affiliations & citations
 5. **Atlas Web UI** — DIL/Next.js frontend for exploration & evidence review
+6. **Health-vulnerability layer** — consent-based, aggregated flags from government EHRs for evacuation planning (see field notes)
 
 ---
 
