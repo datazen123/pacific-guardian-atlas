@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noto Peninsula 2024 replay — Pacific Guardian Atlas</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">Pacific Guardian Atlas</a><nav><a href="/case-studies/">Case studies</a><a href="/#contribute">Contribute</a></nav></div></header>
+<main class="wrap">
+<h1>Noto Peninsula 2024 replay</h1>
+<p class="lead">The first end-to-end run of the Atlas: five crisis messages modeled on the 1 January 2024 Noto Peninsula earthquake, pushed through the safety, resilience and physics layers.</p>
+
+<h2>Setup</h2>
+<ul class="check">
+<li>Event: Noto 2024, epicenter area near 37.4°N, 137.1°E (Ishikawa Prefecture).</li>
+<li>Incidents: 5 synthetic messages written to match the kinds of reports seen in the real event.</li>
+<li>Layers: Safety (extract and validate) → Resilience (bundle and route over a simulated mesh) → Physics (wired in, predictions mocked).</li>
+<li>Run date: 5 September 2026.</li>
+</ul>
+
+<h2>Results <span class="tag real">real run, synthetic data</span></h2>
+<div class="tw"><table>
+<tr><th>Incident</th><th>Decision</th><th>Delivered</th></tr>
+<tr><td>Trapped under collapsed building near Wajima, 3 people</td><td>Auto-execute</td><td>Yes</td></tr>
+<tr><td>Water main burst, street flooding, evacuation needed</td><td>Auto-execute</td><td>Yes</td></tr>
+<tr><td>Building fire spreading, no water pressure</td><td>Auto-execute</td><td>Yes</td></tr>
+<tr><td>Road collapsed, multiple vehicles</td><td>Auto-execute</td><td>Yes</td></tr>
+<tr><td>Hospital power out, evacuate ICU patients</td><td>Auto-execute</td><td>Yes</td></tr>
+</table></div>
+<pre>{
+  "earthquake": "noto_2024",
+  "delivery": { "created": 5, "delivered": 5, "rate": 100.0 },
+  "validation": {
+    "latency_under_500ms": true,
+    "delivery_over_88_percent": true
+  }
+}</pre>
+
+<h2>Read this honestly</h2>
+<ul class="check">
+<li>The 100% delivery rate shows the layers connect. It does not show real-world performance.</li>
+<li>Latency read 0.0 ms because physics inference was mocked. Real latency is not measured yet.</li>
+<li>GPS and hazard checks were hard-coded for this run.</li>
+<li>All five cases auto-executed; no case exercised the human-escalation path yet.</li>
+</ul>
+
+<h2>Bugs found along the way <span class="tag real">real</span></h2>
+<ul class="check">
+<li>Relative-import errors across the safety and resilience modules.</li>
+<li>In-memory SQLite gave each connection its own empty database; nodes now hold one persistent connection.</li>
+<li>NumPy booleans broke JSON output; values are now cast to native types.</li>
+</ul>
+
+<h2>Next <span class="tag planned">planned</span></h2>
+<ul class="check">
+<li>Replace synthetic inputs with JMA seismic data and the NIED sensor grid.</li>
+<li>Measure latency with realistic data sizes.</li>
+<li>Compare model output with the damage actually recorded after Noto.</li>
+<li>Add conflicting incidents so the human-escalation path is tested.</li>
+<li>Publish a validation report for domain-expert review.</li>
+</ul>
+<p><a href="/case-studies/">← All case studies</a></p>
+</main>
+<footer><div class="wrap">Pacific Guardian Atlas · research prototype, not an operational warning system. Contact via the Idea Trail portfolio.</div></footer>
+</body>
+</html>

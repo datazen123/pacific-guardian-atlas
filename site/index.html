@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacific Guardian Atlas — evidence-first earthquake resilience</title>
+<meta name="description" content="An open, evidence-first research platform for earthquake and tsunami resilience, starting with Japan.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">Pacific Guardian Atlas</a><nav><a href="/case-studies/">Case studies</a><a href="#contribute">Contribute</a></nav></div></header>
+<main class="wrap">
+
+<h1>Evidence first, when the ground moves.</h1>
+<p class="lead">Pacific Guardian Atlas is an early-stage research platform that pulls Japan's authoritative disaster data into one reproducible evidence lake, and tests how crisis messages can be routed safely when networks fail.</p>
+
+<figure>
+<svg viewBox="0 0 380 260" role="img" aria-labelledby="mapT mapD">
+<title id="mapT">Schematic of the Pacific Ring of Fire</title>
+<desc id="mapD">A dotted arc traces the subduction zones around the Pacific, from Chile up the Americas, across Alaska and the Aleutians, down through Japan and the Philippines to Tonga and New Zealand. Japan is highlighted as the Atlas's first region, with the Noto 2024 replay marked.</desc>
+<rect class="sea" width="380" height="260" rx="8"/>
+<g stroke="currentColor" stroke-opacity=".12"><line x1="0" y1="135" x2="380" y2="135"/><line x1="0" y1="72" x2="380" y2="72"/><line x1="0" y1="197" x2="380" y2="197"/></g>
+<polyline class="ring" points="353,239 357,208 348,160 332,114 304,100 256,42 209,10 161,27 114,25 80,56 66,67 40,85 47,114 95,148 123,160 161,177 142,220"/>
+<polyline class="ring" points="47,114 19,152"/>
+<circle class="evr" cx="71" cy="58" r="11"/><circle class="ev" cx="71" cy="58" r="4"/>
+<text class="lbl" x="86" y="78">Japan · first region</text>
+<text class="lbl m" x="86" y="92">Noto 2024 replay</text>
+<text class="lbl m" x="180" y="135" text-anchor="middle">Pacific Ocean</text>
+<text class="lbl m" x="340" y="200" text-anchor="end">South America</text>
+<text class="lbl m" x="228" y="70">North America</text>
+<text class="lbl m" x="150" y="248">New Zealand</text>
+<text class="lbl m" x="12" y="172">Indonesia</text>
+</svg>
+<figcaption>Schematic, not to scale: the Ring of Fire hosts most of the world's large earthquakes. The Atlas starts with Japan, where open data is richest. Other Pacific regions are <span class="tag planned">planned</span>.</figcaption>
+</figure>
+
+<h2>The problem</h2>
+<ul class="check">
+<li>Japan publishes world-class disaster data, but it is spread across many agencies, formats and languages.</li>
+<li>Lessons from past quakes live in long committee reports that are hard to compare across events.</li>
+<li>When a big quake cuts power and networks, help requests still have to reach responders.</li>
+<li>AI can read messy reports fast, but it should never be the one deciding who gets dispatched.</li>
+</ul>
+
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Evidence lake <span class="tag real">built: v0.1 scaffold</span></h3><p>Schemas, ontology and client libraries for 8 official sources: JMA, NIED MOWLAS/Hi-net, J-SHIS, MLIT, Cabinet Office, e-Gov, CiNii/J-STAGE and NIED CKAN/SIP4D. Clients are stubs; live API calls are next.</p></div>
+<div class="card"><h3>Zero-trust safety layer <span class="tag real">built</span></h3><p>An LLM may only extract facts from a message. Deterministic code checks them, and conflicts go to a human who picks from pre-validated options.</p></div>
+<div class="card"><h3>Offline-first mesh <span class="tag real">built, simulated</span></h3><p>Store-and-forward bundles (RFC 9171 style, Spray-and-Wait routing) and prefecture-level nodes that can answer queries with the central link down.</p></div>
+<div class="card"><h3>Physics + cascade models <span class="tag planned">code written, not yet validated</span></h3><p>Fourier Neural Operator and spatial-temporal graph network modules for ground motion and infrastructure cascades. Not yet run on real data.</p></div>
+</div>
+
+<h2>Current status</h2>
+<div class="tw"><table>
+<tr><th>Milestone</th><th>State</th></tr>
+<tr><td>Repo structure, database schema, disaster vocabulary</td><td><span class="tag real">done</span></td></tr>
+<tr><td>Safety, resilience and prediction layers wired end to end</td><td><span class="tag real">done (Sep 2026)</span></td></tr>
+<tr><td>Noto 2024 replay with 5 synthetic incidents: 5/5 delivered</td><td><span class="tag real">done, mock data</span></td></tr>
+<tr><td>Real JMA / NIED data for the Noto replay, measured latencies</td><td><span class="tag planned">planned</span></td></tr>
+<tr><td>Evidence extraction engine and consensus graph</td><td><span class="tag planned">planned</span></td></tr>
+<tr><td>Atlas web UI and GIS hazard tiles</td><td><span class="tag planned">planned</span></td></tr>
+<tr><td>Consent-based health-vulnerability layer for evacuation</td><td><span class="tag planned">planned</span></td></tr>
+</table></div>
+
+<h2>Case studies</h2>
+<div class="grid">
+<a class="card cl" href="/case-studies/noto-2024-replay.html"><h3>Noto Peninsula 2024 replay</h3><p>Five crisis messages through all three layers. What passed, and what was mocked.</p></a>
+<a class="card cl" href="/case-studies/zero-trust-safety.html"><h3>Keeping AI out of dispatch</h3><p>How the zero-trust gate turns an LLM into a reader, not a decider.</p></a>
+<a class="card cl" href="/case-studies/health-vulnerable-evacuation.html"><h3>Evacuating health-vulnerable people</h3><p>A planned layer, grounded in the Noto replay's ICU incident.</p></a>
+</div>
+
+<h2 id="contribute">How to contribute</h2>
+<p>The project is small and early. These roles would move it furthest:</p>
+<div class="grid">
+<div class="card"><h3>Data engineers</h3><p>Turn the stub clients for JMA, NIED, MLIT and Cabinet Office into real, reproducible ingestion with drift checks.</p></div>
+<div class="card"><h3>ML / seismology</h3><p>Validate the FNO and graph models against real Noto ground motion and damage records.</p></div>
+<div class="card"><h3>Field partners</h3><p>Municipal, NGO or hospital teams who can tell us which questions matter in the first 72 hours.</p></div>
+<div class="card"><h3>Translators</h3><p>Japanese ↔ English for policy reports, plus vocabulary for other Pacific languages.</p></div>
+</div>
+
+<h2>Contact</h2>
+<p>There is no public inbox yet. Please <strong>contact via the Idea Trail portfolio</strong>. A GitHub repo and email will be listed here once the project opens up.</p>
+
+</main>
+<footer><div class="wrap">Pacific Guardian Atlas · research prototype, not an operational warning system. For real alerts follow your national meteorological agency.</div></footer>
+</body>
+</html>
