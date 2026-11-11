@@ -10,34 +10,36 @@
 <header class="top"><div class="wrap"><a href="/">Pacific Guardian Atlas</a><nav><a href="/case-studies/">Case studies</a><a href="/#contribute">Contribute</a></nav></div></header>
 <main class="wrap">
 <h1>Evacuating health-vulnerable people</h1>
-<p class="lead"><span class="tag planned">planned</span> People who rely on powered equipment, dialysis, oxygen or intensive care are slower and riskier to move. This case study sets out how the Atlas could help, before any code exists.</p>
+<p class="lead"><span class="tag planned">planned</span> Dialysis, oxygen, ICU and powered-equipment patients are slower and riskier to move. Design first, before any code.</p>
 
 <h2>Where it starts</h2>
-<p>Incident 5 of the <a href="/case-studies/noto-2024-replay.html">Noto replay</a>, "hospital power out, evacuate ICU patients", is the first test case. Today the Atlas can route that message; it knows nothing about who needs what kind of help.</p>
+<div class="steps"><a class="n cl" href="/case-studies/noto-2024-replay.html"><i>5</i>Noto incident: “Hospital power out, evacuate ICU”</a><span class="ar">→</span><span class="n">Today: routed ✓ · who needs what help: unknown ✕</span></div>
 
-<h2>What field input suggested</h2>
-<ul class="check">
-<li>Use the local government's electronic health records as the focal point, where they exist.</li>
-<li>Pilot in countries with strong patient-safety systems first, then extend.</li>
-<li>Consolidated digital health records are the precondition. Today the data sits in silos.</li>
+<h2>Proposed data path <span class="tag planned">planned</span></h2>
+<figure><svg class="dg" viewBox="0 0 360 450" role="img" aria-label="Proposed data path: the health record owner shares only consented, aggregated counts per area; these pass the zero-trust gate and privacy rules into a health-vulnerability layer next to buildings, roads and lifelines, producing evacuation priorities. Whether it can run offline on prefecture nodes is an open question."><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker></defs><path class="ln" d="M180 52V82"/><path class="ln" d="M180 128V152"/><path class="ln" d="M180 198V222"/><path class="ln" d="M180 268V286"/><path class="ln" d="M180 316V340"/><path class="ln" d="M180 386V406"/><rect class="bxp" x="70" y="8" width="220" height="44" rx="8"/><text class="h " x="180" y="27" text-anchor="middle">Record owner</text><text class="m" x="180" y="43" text-anchor="middle">municipal EHR / evacuation registry</text><text class="m" x="172" y="72" text-anchor="end">🔒 raw records stay here</text><text class="p" x="188" y="72">consent</text><rect class="bxp" x="70" y="84" width="220" height="44" rx="8"/><text class="h " x="180" y="103" text-anchor="middle">Aggregate</text><text class="m" x="180" y="119" text-anchor="middle">counts or flags per area</text><rect class="bxa" x="70" y="154" width="220" height="44" rx="8"/><text class="h " x="180" y="173" text-anchor="middle">Zero-trust gate</text><text class="m" x="180" y="189" text-anchor="middle">+ privacy law (APPI, PDPA…)</text><rect class="bxp" x="70" y="224" width="220" height="44" rx="8"/><text class="h " x="180" y="243" text-anchor="middle">Health-vulnerability layer</text><text class="m" x="180" y="259" text-anchor="middle">beside existing layers</text><rect class="bx" x="30" y="288" width="92" height="28" rx="8"/><text class="h " x="76" y="306" text-anchor="middle">Buildings</text><rect class="bx" x="134" y="288" width="92" height="28" rx="8"/><text class="h " x="180" y="306" text-anchor="middle">Roads</text><rect class="bx" x="238" y="288" width="92" height="28" rx="8"/><text class="h " x="284" y="306" text-anchor="middle">Lifelines</text><rect class="bxo" x="70" y="342" width="220" height="44" rx="8"/><text class="h o" x="180" y="361" text-anchor="middle">Evacuation priority</text><text class="m" x="180" y="377" text-anchor="middle">who needs which help, where</text><rect class="bxp" x="70" y="408" width="220" height="36" rx="8"/><text class="h p" x="180" y="430" text-anchor="middle">Offline on prefecture nodes?</text><circle class="dot mover" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M180 52V364"/></circle></svg><figcaption>Dashed = planned. Only aggregated, consented data ever leaves the record owner.</figcaption></figure>
+
+<h2>Design rules</h2>
+<ul class="chips">
+<li>🤝 Consent-based</li><li>📊 Aggregated, never raw records</li><li>🛡 Same zero-trust gate</li><li>⚖️ APPI · PDPA compliant</li><li>⏱ Near-zero extra work for record keepers</li>
 </ul>
 
-<h2>Proposed design <span class="tag planned">planned</span></h2>
-<ul class="check">
-<li>A health-vulnerability layer beside buildings, roads and lifelines.</li>
-<li>Consent-based and aggregated: counts or flags per area from the record owner, never raw records.</li>
-<li>Behind the same zero-trust gate, plus privacy law (Japan APPI, Taiwan PDPA and similar rules).</li>
-<li>Near-zero extra work for the people who maintain health records.</li>
-<li>Pilot in Japan using existing municipal evacuation-support registries, then a second developed system.</li>
+<h2>Field input</h2>
+<ul class="chips">
+<li>Use local-government health records as the focal point</li>
+<li>Pilot where patient-safety systems are strong</li>
+<li class="dim">Precondition: consolidated digital records (today: silos)</li>
 </ul>
+
+<h2>Pilot path</h2>
+<div class="steps"><span class="n"><i>1</i>Japan · municipal evacuation-support registries</span><span class="ar">→</span><span class="n"><i>2</i>A second developed system</span><span class="ar">→</span><span class="n"><i>3</i>Extend</span></div>
 
 <h2>Open questions</h2>
-<ul class="check">
-<li>Who owns the data feed in each pilot country, and what is the legal basis for sharing it in an emergency?</li>
-<li>Which conditions matter most for evacuation timing? Clinicians, not engineers, should decide.</li>
-<li>Can the layer work offline on the prefecture nodes when the central link is down?</li>
-</ul>
-<p>If you work in clinical care, municipal disaster planning or health privacy law, this is where help is most needed.</p>
+<div class="roles">
+<div class="role"><div class="big">?</div><b>Data owner</b><span>Who feeds it in each country, on what legal basis?</span></div>
+<div class="role"><div class="big">?</div><b>Which conditions</b><span>Which matter most for timing? Clinicians decide.</span></div>
+<div class="role"><div class="big">?</div><b>Offline</b><span>Can it run on prefecture nodes with the link down?</span></div>
+</div>
+<p class="sub">Most needed: clinical care, municipal disaster planning, health privacy law.</p>
 <p><a href="/case-studies/">← All case studies</a></p>
 </main>
 <footer><div class="wrap">Pacific Guardian Atlas · research prototype, not an operational warning system. Contact via the Idea Trail portfolio.</div></footer>

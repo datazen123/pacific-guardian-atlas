@@ -10,57 +10,74 @@
 <header class="top"><div class="wrap"><a href="/">Pacific Guardian Atlas</a><nav><a href="/case-studies/">Case studies</a><a href="/#contribute">Contribute</a></nav></div></header>
 <main class="wrap">
 <h1>Noto Peninsula 2024 replay</h1>
-<p class="lead">The first end-to-end run of the Atlas: five crisis messages modeled on the 1 January 2024 Noto Peninsula earthquake, pushed through the safety, resilience and physics layers.</p>
+<p class="lead">First end-to-end run: five crisis messages modeled on the 1 Jan 2024 quake, pushed through every layer.</p>
 
-<h2>Setup</h2>
-<ul class="check">
-<li>Event: Noto 2024, epicenter area near 37.4°N, 137.1°E (Ishikawa Prefecture).</li>
-<li>Incidents: 5 synthetic messages written to match the kinds of reports seen in the real event.</li>
-<li>Layers: Safety (extract and validate) → Resilience (bundle and route over a simulated mesh) → Physics (wired in, predictions mocked).</li>
-<li>Run date: 5 September 2026.</li>
-</ul>
+<div class="facts">
+<div><b>37.4°N 137.1°E</b><span>Ishikawa epicenter area</span></div>
+<div><b>5</b><span>synthetic messages</span></div>
+<div><b>3</b><span>layers exercised</span></div>
+<div><b>5 Sep 2026</b><span>run date</span></div>
+</div>
+
+<h2>The run</h2>
+<div class="flow" role="list">
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><rect class="a" x="5" y="9" width="30" height="22" rx="3"/><path class="a" d="M5 11l15 11 15-11"/></svg><div><b>5 messages</b><span>Written to match real Noto reports</span></div></div>
+<div class="lk"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="a" d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path class="ok" d="M14 20l4 4 8-9"/></svg><div><b>Safety</b><span>Extract + validate</span><span class="tag real">ran</span></div></div>
+<div class="lk d2"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="s" d="M9 11L31 15M9 11l6 20M31 15l-16 16"/><circle class="f" cx="9" cy="11" r="4"/><circle class="f" cx="31" cy="15" r="4"/><circle class="f" cx="15" cy="31" r="4"/></svg><div><b>Resilience</b><span>Bundle + route, simulated mesh</span><span class="tag real">ran</span></div></div>
+<div class="lk d3"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="s" d="M3 20h5l4-12 6 24 5-18 4 10 3-4h7"/></svg><div><b>Physics</b><span>Wired in, predictions mocked</span><span class="tag planned">mocked</span></div></div>
+<div class="lk d4"></div>
+<div class="st end" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><circle class="ok" cx="20" cy="20" r="15"/><path class="ok" d="M13 20l5 5 9-10"/></svg><div><b>5 / 5 delivered</b><span>All auto-executed</span></div></div>
+</div>
 
 <h2>Results <span class="tag real">real run, synthetic data</span></h2>
-<div class="tw"><table>
-<tr><th>Incident</th><th>Decision</th><th>Delivered</th></tr>
-<tr><td>Trapped under collapsed building near Wajima, 3 people</td><td>Auto-execute</td><td>Yes</td></tr>
-<tr><td>Water main burst, street flooding, evacuation needed</td><td>Auto-execute</td><td>Yes</td></tr>
-<tr><td>Building fire spreading, no water pressure</td><td>Auto-execute</td><td>Yes</td></tr>
-<tr><td>Road collapsed, multiple vehicles</td><td>Auto-execute</td><td>Yes</td></tr>
-<tr><td>Hospital power out, evacuate ICU patients</td><td>Auto-execute</td><td>Yes</td></tr>
-</table></div>
-<pre>{
+<ul class="res">
+<li><span class="lb">🏚 Trapped in collapse near Wajima, 3 people</span><span class="ck">✓ auto · ✓ delivered</span></li>
+<li><span class="lb">💧 Water main burst, street flooding</span><span class="ck">✓ auto · ✓ delivered</span></li>
+<li><span class="lb">🔥 Fire spreading, no water pressure</span><span class="ck">✓ auto · ✓ delivered</span></li>
+<li><span class="lb">🛣 Road collapsed, multiple vehicles</span><span class="ck">✓ auto · ✓ delivered</span></li>
+<li><span class="lb">🏥 Hospital power out, evacuate ICU</span><span class="ck">✓ auto · ✓ delivered</span></li>
+</ul>
+<details><summary>Raw test output</summary><pre>{
   "earthquake": "noto_2024",
   "delivery": { "created": 5, "delivered": 5, "rate": 100.0 },
   "validation": {
     "latency_under_500ms": true,
     "delivery_over_88_percent": true
   }
-}</pre>
+}</pre></details>
 
 <h2>Read this honestly</h2>
-<ul class="check">
-<li>The 100% delivery rate shows the layers connect. It does not show real-world performance.</li>
-<li>Latency read 0.0 ms because physics inference was mocked. Real latency is not measured yet.</li>
-<li>GPS and hazard checks were hard-coded for this run.</li>
-<li>All five cases auto-executed; no case exercised the human-escalation path yet.</li>
-</ul>
+<div class="cmp">
+<div class="yes"><h3>Proven</h3><ul>
+<li>The three layers connect end to end</li>
+<li>The safety gate runs on every message</li>
+</ul></div>
+<div class="no"><h3>Not proven yet</h3><ul>
+<li>Real-world delivery rate (data was synthetic)</li>
+<li>Latency: 0.0 ms only because physics was mocked</li>
+<li>GPS + hazard checks (hard-coded)</li>
+<li>Human-escalation path (all 5 auto-executed)</li>
+</ul></div>
+</div>
 
-<h2>Bugs found along the way <span class="tag real">real</span></h2>
-<ul class="check">
-<li>Relative-import errors across the safety and resilience modules.</li>
-<li>In-memory SQLite gave each connection its own empty database; nodes now hold one persistent connection.</li>
-<li>NumPy booleans broke JSON output; values are now cast to native types.</li>
+<h2>Bugs found <span class="tag real">fixed</span></h2>
+<ul class="chips">
+<li>Relative imports across modules <b>→</b> fixed</li>
+<li>In-memory SQLite = empty DB per connection <b>→</b> one persistent connection</li>
+<li>NumPy booleans broke JSON <b>→</b> cast to native types</li>
 </ul>
 
 <h2>Next <span class="tag planned">planned</span></h2>
-<ul class="check">
-<li>Replace synthetic inputs with JMA seismic data and the NIED sensor grid.</li>
-<li>Measure latency with realistic data sizes.</li>
-<li>Compare model output with the damage actually recorded after Noto.</li>
-<li>Add conflicting incidents so the human-escalation path is tested.</li>
-<li>Publish a validation report for domain-expert review.</li>
-</ul>
+<ol class="tl">
+<li class="now">Real JMA seismic + NIED sensor data</li>
+<li>Measure latency at realistic data sizes</li>
+<li>Compare output with recorded Noto damage</li>
+<li>Add conflicting incidents to test the human path</li>
+<li>Publish a validation report for expert review</li>
+</ol>
 <p><a href="/case-studies/">← All case studies</a></p>
 </main>
 <footer><div class="wrap">Pacific Guardian Atlas · research prototype, not an operational warning system. Contact via the Idea Trail portfolio.</div></footer>

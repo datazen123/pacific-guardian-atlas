@@ -22,7 +22,7 @@
 <g stroke="currentColor" stroke-opacity=".12"><line x1="0" y1="135" x2="380" y2="135"/><line x1="0" y1="72" x2="380" y2="72"/><line x1="0" y1="197" x2="380" y2="197"/></g>
 <polyline class="ring" points="353,239 357,208 348,160 332,114 304,100 256,42 209,10 161,27 114,25 80,56 66,67 40,85 47,114 95,148 123,160 161,177 142,220"/>
 <polyline class="ring" points="47,114 19,152"/>
-<circle class="evr" cx="71" cy="58" r="11"/><circle class="ev" cx="71" cy="58" r="4"/>
+<circle class="evr" cx="71" cy="58" r="11"/><circle class="evr pulse" cx="71" cy="58" r="6"/><circle class="ev" cx="71" cy="58" r="4"/>
 <text class="lbl" x="86" y="78">Japan · first region</text>
 <text class="lbl m" x="86" y="92">Noto 2024 replay</text>
 <text class="lbl m" x="180" y="135" text-anchor="middle">Pacific Ocean</text>
@@ -35,51 +35,106 @@
 </figure>
 
 <h2>The problem</h2>
-<ul class="check">
-<li>Japan publishes world-class disaster data, but it is spread across many agencies, formats and languages.</li>
-<li>Lessons from past quakes live in long committee reports that are hard to compare across events.</li>
-<li>When a big quake cuts power and networks, help requests still have to reach responders.</li>
-<li>AI can read messy reports fast, but it should never be the one deciding who gets dispatched.</li>
-</ul>
-
-<h2>What it does</h2>
-<div class="grid">
-<div class="card"><h3>Evidence lake <span class="tag real">built: v0.1 scaffold</span></h3><p>Schemas, ontology and client libraries for 8 official sources: JMA, NIED MOWLAS/Hi-net, J-SHIS, MLIT, Cabinet Office, e-Gov, CiNii/J-STAGE and NIED CKAN/SIP4D. Clients are stubs; live API calls are next.</p></div>
-<div class="card"><h3>Zero-trust safety layer <span class="tag real">built</span></h3><p>An LLM may only extract facts from a message. Deterministic code checks them, and conflicts go to a human who picks from pre-validated options.</p></div>
-<div class="card"><h3>Offline-first mesh <span class="tag real">built, simulated</span></h3><p>Store-and-forward bundles (RFC 9171 style, Spray-and-Wait routing) and prefecture-level nodes that can answer queries with the central link down.</p></div>
-<div class="card"><h3>Physics + cascade models <span class="tag planned">code written, not yet validated</span></h3><p>Fourier Neural Operator and spatial-temporal graph network modules for ground motion and infrastructure cascades. Not yet run on real data.</p></div>
+<div class="probs">
+<div class="pt">
+<svg class="ic" viewBox="0 0 120 72" aria-hidden="true">
+<g class="bob"><rect class="fb" x="4" y="6" width="34" height="18" rx="4"/><text x="21" y="19" text-anchor="middle">JMA</text></g>
+<g class="bob b2"><rect class="fb" x="70" y="2" width="40" height="18" rx="4"/><text x="90" y="15" text-anchor="middle">NIED</text></g>
+<g class="bob b3"><rect class="fb" x="40" y="28" width="38" height="18" rx="4"/><text x="59" y="41" text-anchor="middle">MLIT</text></g>
+<g class="bob b4"><rect class="fb" x="2" y="50" width="42" height="18" rx="4"/><text x="23" y="63" text-anchor="middle">e-Gov</text></g>
+<g class="bob b5"><rect class="fb" x="78" y="50" width="38" height="18" rx="4"/><text x="97" y="63" text-anchor="middle">CiNii</text></g>
+</svg>
+<b>Data is scattered</b><span>8 agencies · many formats · JP / EN</span></div>
+<div class="pt">
+<svg class="ic" viewBox="0 0 120 72" aria-hidden="true">
+<rect class="fb" x="22" y="14" width="40" height="52" rx="3"/><rect class="fb" x="30" y="9" width="40" height="52" rx="3"/><rect class="fb" x="38" y="4" width="40" height="52" rx="3"/>
+<path class="s" d="M45 14h26M45 21h26M45 28h20M45 35h26M45 42h16"/>
+<g class="sweep"><circle class="a" cx="64" cy="36" r="9"/><path class="a" d="M71 43l8 8"/></g>
+</svg>
+<b>Lessons are buried</b><span>Long reports, hard to compare across quakes</span></div>
+<div class="pt">
+<svg class="ic" viewBox="0 0 120 72" aria-hidden="true">
+<path class="s" d="M60 22L48 68M60 22l12 46M52 52h16M50 60h20"/><circle class="fm" cx="60" cy="20" r="3.5"/>
+<path class="s wave" d="M51 12a12 12 0 0 0 0 16M69 12a12 12 0 0 1 0 16"/>
+<path class="s wave w2" d="M44 6a20 20 0 0 0 0 28M76 6a20 20 0 0 1 0 28"/>
+<path class="s wave w3" d="M37 1a28 28 0 0 0 0 38M83 1a28 28 0 0 1 0 38"/>
+<path class="a xblink" d="M86 8l18 18M104 8L86 26"/>
+</svg>
+<b>Networks go down</b><span>Help requests must still reach responders</span></div>
+<div class="pt">
+<svg class="ic" viewBox="0 0 120 72" aria-hidden="true">
+<rect class="fb" x="2" y="22" width="26" height="24" rx="5"/><text x="15" y="38" text-anchor="middle">AI</text>
+<g class="nogo"><path class="s" d="M32 34h20M46 28l6 6-6 6"/></g>
+<path class="a" d="M64 14v40"/>
+<rect class="fb" x="68" y="22" width="50" height="24" rx="5"/><text x="93" y="38" text-anchor="middle" class="m">Dispatch</text>
+<circle class="ok" cx="93" cy="58" r="4"/><path class="ok" d="M86 70a7 7 0 0 1 14 0"/>
+</svg>
+<b>AI must not decide</b><span>Fast reader, never the one who dispatches</span></div>
 </div>
 
+<h2>What it does</h2>
+<p class="sub">One path from official data to the people who respond.</p>
+<div class="flow" role="list">
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="s" d="M6 34h28M8 16h24M20 6L7 15h26zM11 18v14M17 18v14M23 18v14M29 18v14"/></svg><div><b>8 official sources</b><span>JMA · NIED · MLIT · Cabinet Office…</span><span class="tag planned">stub clients</span></div></div>
+<div class="lk"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><ellipse class="a" cx="20" cy="10" rx="12" ry="4"/><path class="a" d="M8 10v20c0 2.2 5.4 4 12 4s12-1.8 12-4V10M8 20c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg><div><b>Evidence lake</b><span>One reproducible store</span><span class="tag real">built · v0.1</span></div></div>
+<div class="lk d2"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="a" d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path class="ok" d="M14 20l4 4 8-9"/></svg><div><b>Zero-trust gate</b><span>AI reads → code checks → human decides</span><span class="tag real">built</span></div></div>
+<div class="lk d3"></div>
+<div class="st" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="s" d="M9 11L31 15M9 11l6 20M31 15l-16 16M31 15l2 17"/><circle class="f" cx="9" cy="11" r="4"/><circle class="f" cx="31" cy="15" r="4"/><circle class="f" cx="15" cy="31" r="4"/><circle class="f" cx="33" cy="32" r="3"/></svg><div><b>Offline-first mesh</b><span>Store &amp; forward when links drop</span><span class="tag real">built · simulated</span></div></div>
+<div class="lk d4"></div>
+<div class="st end" role="listitem"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><circle class="a" cx="20" cy="12" r="6"/><path class="a" d="M8 36c0-7 5-12 12-12s12 5 12 12"/></svg><div><b>Responders</b><span>Humans stay in charge</span></div></div>
+</div>
+<div class="side"><svg viewBox="0 0 40 40" class="ic" aria-hidden="true"><path class="s" d="M3 20h5l4-12 6 24 5-18 4 10 3-4h7"/></svg><div><b>+ Physics &amp; cascade models</b> (FNO, graph network) for ground motion and infrastructure cascades. <span class="tag planned">code written · not validated</span></div></div>
+
 <h2>Current status</h2>
-<div class="tw"><table>
-<tr><th>Milestone</th><th>State</th></tr>
-<tr><td>Repo structure, database schema, disaster vocabulary</td><td><span class="tag real">done</span></td></tr>
-<tr><td>Safety, resilience and prediction layers wired end to end</td><td><span class="tag real">done (Sep 2026)</span></td></tr>
-<tr><td>Noto 2024 replay with 5 synthetic incidents: 5/5 delivered</td><td><span class="tag real">done, mock data</span></td></tr>
-<tr><td>Real JMA / NIED data for the Noto replay, measured latencies</td><td><span class="tag planned">planned</span></td></tr>
-<tr><td>Evidence extraction engine and consensus graph</td><td><span class="tag planned">planned</span></td></tr>
-<tr><td>Atlas web UI and GIS hazard tiles</td><td><span class="tag planned">planned</span></td></tr>
-<tr><td>Consent-based health-vulnerability layer for evacuation</td><td><span class="tag planned">planned</span></td></tr>
-</table></div>
+<div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="mlab"><span><b>3 of 7</b> milestones done</span><span>4 planned</span></div>
+<ol class="tl">
+<li class="tlg">Done</li>
+<li class="done">Repo, database schema, disaster vocabulary</li>
+<li class="done">Safety + resilience + prediction wired end to end<small>Sep 2026</small></li>
+<li class="done">Noto 2024 replay: 5 / 5 messages delivered<small>mock data</small></li>
+<li class="tlg">Planned</li>
+<li class="now">Real JMA / NIED data for Noto, measured latency<small>next up</small></li>
+<li>Evidence extraction engine + consensus graph</li>
+<li>Atlas web UI + GIS hazard tiles</li>
+<li>Consent-based health-vulnerability layer</li>
+</ol>
 
 <h2>Case studies</h2>
-<div class="grid">
-<a class="card cl" href="/case-studies/noto-2024-replay.html"><h3>Noto Peninsula 2024 replay</h3><p>Five crisis messages through all three layers. What passed, and what was mocked.</p></a>
-<a class="card cl" href="/case-studies/zero-trust-safety.html"><h3>Keeping AI out of dispatch</h3><p>How the zero-trust gate turns an LLM into a reader, not a decider.</p></a>
-<a class="card cl" href="/case-studies/health-vulnerable-evacuation.html"><h3>Evacuating health-vulnerable people</h3><p>A planned layer, grounded in the Noto replay's ICU incident.</p></a>
+<div class="cs">
+<a class="cc" href="/case-studies/noto-2024-replay.html"><div class="th"><svg class="ic" viewBox="0 0 200 60" aria-hidden="true">
+<path class="s" d="M10 30h150"/><rect class="fb" x="58" y="18" width="16" height="24" rx="3"/><rect class="fb" x="92" y="18" width="16" height="24" rx="3"/><rect class="fb" x="126" y="18" width="16" height="24" rx="3"/>
+<circle class="f mover" r="4"><animateMotion dur="2.5s" repeatCount="indefinite" path="M10 30H170"/></circle>
+<circle class="f mover" r="4"><animateMotion dur="2.5s" begin="-0.8s" repeatCount="indefinite" path="M10 30H170"/></circle>
+<circle class="f mover" r="4"><animateMotion dur="2.5s" begin="-1.6s" repeatCount="indefinite" path="M10 30H170"/></circle>
+<circle class="ok" cx="182" cy="30" r="12"/><path class="ok" d="M176 30l4 4 8-8"/></svg></div>
+<div class="bd"><div class="big">5 / 5</div><h3>Noto 2024 replay</h3><p>Messages delivered through all 3 layers <span class="tag real">synthetic data</span></p></div></a>
+<a class="cc" href="/case-studies/zero-trust-safety.html"><div class="th"><svg class="ic" viewBox="0 0 200 60" aria-hidden="true">
+<rect class="fb" x="8" y="18" width="40" height="24" rx="5"/><text x="28" y="34" text-anchor="middle">AI</text><path class="s" d="M52 30h28"/>
+<path class="a" d="M100 8l18 7v12c0 11-8 19-18 23-10-4-18-12-18-23V15z"/><path class="ok" d="M92 29l6 6 10-11"/>
+<path class="s" d="M122 30h28"/><circle class="ok" cx="172" cy="22" r="7"/><path class="ok" d="M160 48c0-8 5-13 12-13s12 5 12 13"/></svg></div>
+<div class="bd"><div class="big">0</div><h3>Keeping AI out of dispatch</h3><p>Dispatch decisions made by the AI <span class="tag real">built</span></p></div></a>
+<a class="cc" href="/case-studies/health-vulnerable-evacuation.html"><div class="th"><svg class="ic" viewBox="0 0 200 60" aria-hidden="true">
+<path class="a" d="M60 50S38 36 38 22a10 10 0 0 1 22-4 10 10 0 0 1 22 4c0 14-22 28-22 28z"/><path class="s" d="M48 26h7l3-6 4 12 3-6h7"/>
+<path class="s" d="M92 30h40"/><path class="a" d="M156 52s-14-14-14-24a14 14 0 0 1 28 0c0 10-14 24-14 24z"/><circle class="f" cx="156" cy="28" r="4"/>
+<circle class="a pulse" cx="156" cy="28" r="4"/></svg></div>
+<div class="bd"><div class="big">ICU</div><h3>Health-vulnerable evacuation</h3><p>Who needs which help, by area <span class="tag planned">planned</span></p></div></a>
 </div>
 
 <h2 id="contribute">How to contribute</h2>
-<p>The project is small and early. These roles would move it furthest:</p>
-<div class="grid">
-<div class="card"><h3>Data engineers</h3><p>Turn the stub clients for JMA, NIED, MLIT and Cabinet Office into real, reproducible ingestion with drift checks.</p></div>
-<div class="card"><h3>ML / seismology</h3><p>Validate the FNO and graph models against real Noto ground motion and damage records.</p></div>
-<div class="card"><h3>Field partners</h3><p>Municipal, NGO or hospital teams who can tell us which questions matter in the first 72 hours.</p></div>
-<div class="card"><h3>Translators</h3><p>Japanese ↔ English for policy reports, plus vocabulary for other Pacific languages.</p></div>
+<p class="sub">Small, early project. Four roles move it furthest:</p>
+<div class="roles">
+<div class="role"><svg viewBox="0 0 44 44" class="ic" aria-hidden="true"><ellipse class="a" cx="22" cy="11" rx="13" ry="5"/><path class="a" d="M9 11v20c0 2.8 5.8 5 13 5s13-2.2 13-5V11"/><path class="s" d="M16 24l4 4 8-8"/></svg><b>Data engineers</b><span>Stub clients → real ingestion with drift checks</span></div>
+<div class="role"><svg viewBox="0 0 44 44" class="ic" aria-hidden="true"><path class="s" d="M4 38h36M6 6v32"/><path class="a" d="M8 24h5l4-12 6 22 5-16 4 8 3-4h5"/></svg><b>ML / seismology</b><span>Validate models on real Noto records</span></div>
+<div class="role"><svg viewBox="0 0 44 44" class="ic" aria-hidden="true"><path class="a" d="M22 40S10 27 10 18a12 12 0 0 1 24 0c0 9-12 22-12 22z"/><circle class="f" cx="22" cy="18" r="4"/></svg><b>Field partners</b><span>Which questions matter in the first 72 h?</span></div>
+<div class="role"><svg viewBox="0 0 44 44" class="ic" aria-hidden="true"><rect class="fb" x="3" y="6" width="22" height="20" rx="4"/><text x="14" y="21" text-anchor="middle">文</text><rect class="fb" x="19" y="18" width="22" height="20" rx="4"/><text x="30" y="33" text-anchor="middle">A</text></svg><b>Translators</b><span>JP ↔ EN reports, Pacific vocabularies</span></div>
 </div>
+<div class="steps"><span class="n"><i>1</i>Pick a role</span><span class="ar">→</span><span class="n"><i>2</i>Reach out via the Idea Trail portfolio</span></div>
 
 <h2>Contact</h2>
-<p>There is no public inbox yet. Please <strong>contact via the Idea Trail portfolio</strong>. A GitHub repo and email will be listed here once the project opens up.</p>
+<ul class="chips"><li><b>Now:</b> via the Idea Trail portfolio</li><li class="dim">Public repo + email: once the project opens up</li></ul>
 
 </main>
 <footer><div class="wrap">Pacific Guardian Atlas · research prototype, not an operational warning system. For real alerts follow your national meteorological agency.</div></footer>
