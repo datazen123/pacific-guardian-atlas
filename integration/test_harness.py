@@ -6,7 +6,7 @@ from typing import Dict, List
 import sys
 import numpy as np
 
-sys.path.insert(0, '~/projects/pacific-guardian-atlas')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
 
 from safety.schemas import NEROutput, Urgency, EntityType, HazardType
 from safety.validator import DeterministicValidator
